@@ -105,6 +105,7 @@ Example:
 {
   "codexbarBin": "/home/you/.local/bin/codexbar",
   "refreshSeconds": 300,
+  "barStyle": "rings",
   "ringSize": 0,
   "showLabels": true,
   "useProviderLogos": true,
@@ -123,13 +124,19 @@ Path to the CodexBar CLI. The installer detects this automatically.
 
 How often usage information is refreshed. Default: `300`.
 
+`barStyle`
+
+`"rings"` (default) shows one ring per provider. `"single"` shows one ring for the provider nearest its limit, with no label, and its popout lists every provider with their usage windows. Use it when the bar is short on space.
+
+In the popout, in either style, Antigravity's per-pool windows (Gemini, Claude/GPT, plus a duplicate "Current session") are merged into one 5-hour row and one weekly row, each showing the busier pool.
+
 `ringSize`
 
 Ring diameter in pixels. `0` uses the available width inside the Caelestia bar.
 
 `showLabels`
 
-Show the usage percentage below each provider ring.
+Show the usage percentage below each provider ring. Ignored when `barStyle` is `"single"`.
 
 `useProviderLogos`
 

@@ -19,6 +19,9 @@ Singleton {
     // --- Settings, hot-reloaded from ~/.config/codexbar-caelestia/config.json ---
     property int refreshSeconds: 300
     property int ringSize: 0 // 0 means "use the bar's inner width"
+    // "rings": one ring per provider. "single": one ring for the provider
+    // nearest its limit, and the popout lists every provider.
+    property string barStyle: "rings"
     property bool showLabels: true
     property bool useProviderLogos: true
     property bool hideUnavailable: true
@@ -57,6 +60,16 @@ Singleton {
         return vals.length > 0 ? Math.max(...vals) : 0;
     }
 
+    // The provider the single-icon bar shows: the working one nearest its
+    // limit (the first one on a tie, so the icon doesn't flip between equal
+    // providers). Errored providers only win when nothing else is left.
+    readonly property var mostConstrained: {
+        const ok = visibleProviders.filter(p => !p.error && typeof p.maxPercent === "number");
+        if (ok.length === 0)
+            return visibleProviders[0] ?? null;
+        return ok.reduce((best, p) => p.maxPercent > best.maxPercent ? p : best);
+    }
+
     function refresh(): void {
         if (!usageProc.running)
             usageProc.running = true;
@@ -81,6 +94,8 @@ Singleton {
                     root.refreshSeconds = cfg.refreshSeconds;
                 if (typeof cfg.ringSize === "number")
                     root.ringSize = cfg.ringSize;
+                if (cfg.barStyle === "rings" || cfg.barStyle === "single")
+                    root.barStyle = cfg.barStyle;
                 if (typeof cfg.showLabels === "boolean")
                     root.showLabels = cfg.showLabels;
                 if (typeof cfg.useProviderLogos === "boolean")

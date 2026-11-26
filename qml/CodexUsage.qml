@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
-// Bar entry: a pill holding one usage ring per enabled CodexBar provider.
+// Bar entry: a pill holding one usage ring per enabled CodexBar provider, or
+// with barStyle "single" one ring for the provider nearest its limit.
 // Registered in Bar.qml under the "codexUsage" entry id.
 
 import QtQuick
@@ -15,6 +16,7 @@ StyledRect {
 
     readonly property alias items: ringColumn
     readonly property int ringSize: CodexUsageService.ringSize > 0 ? CodexUsageService.ringSize : Tokens.sizes.bar.innerWidth
+    readonly property bool single: CodexUsageService.barStyle === "single"
 
     // Bar.qml calls this with a y in this item's coordinates. Returns the ring
     // under the pointer (so the bar can centre the popout on it) and points the
@@ -41,7 +43,7 @@ StyledRect {
 
         Repeater {
             model: ScriptModel {
-                values: CodexUsageService.visibleProviders
+                values: root.single ? [] : CodexUsageService.visibleProviders
             }
 
             CodexUsageRing {
@@ -53,6 +55,20 @@ StyledRect {
                 size: root.ringSize
                 showLabel: CodexUsageService.showLabels
             }
+        }
+
+        // "single": one ring, no label; the popout carries the numbers.
+        CodexUsageRing {
+            Layout.alignment: Qt.AlignHCenter
+
+            visible: root.single && CodexUsageService.mostConstrained !== null
+            provider: CodexUsageService.mostConstrained ?? ({
+                    id: "",
+                    error: null,
+                    maxPercent: 0
+                })
+            size: root.ringSize
+            showLabel: false
         }
 
         // Keeps the entry (and therefore its hover target) alive before the
@@ -67,7 +83,7 @@ StyledRect {
                     maxPercent: 0
                 })
             size: root.ringSize
-            showLabel: CodexUsageService.showLabels
+            showLabel: CodexUsageService.showLabels && !root.single
         }
     }
 }
