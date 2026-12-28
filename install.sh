@@ -190,5 +190,5 @@ fi
 cat <<'EOF'
 
 Restart the shell to pick it up:
-  caelestia shell -d && caelestia shell -l | grep -iE 'error|warn'
+  caelestia shell restart -d && caelestia shell log | grep -iE 'error|warn'
 EOF

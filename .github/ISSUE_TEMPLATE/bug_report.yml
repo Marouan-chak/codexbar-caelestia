@@ -55,5 +55,5 @@ body:
     id: log
     attributes:
       label: Shell log
-      description: "`caelestia shell -l | grep -i codex` — the log is cumulative, so check timestamps."
+      description: "`caelestia shell log | grep -i codex` — the log is cumulative, so check timestamps."
       render: text

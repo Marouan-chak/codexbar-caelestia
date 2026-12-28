@@ -10,6 +10,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -59,7 +60,7 @@ Item {
                     Layout.fillWidth: true
                     visible: text.length > 0
                     text: CodexUsageService.loading ? qsTr("Refreshing…") : CodexUsageService.stale ? qsTr("Cached data") : ""
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.small
                     elide: Text.ElideRight
                 }
@@ -92,7 +93,7 @@ Item {
             Layout.fillWidth: true
             visible: root.single && CodexUsageService.visibleProviders.length === 0
             text: CodexUsageService.loading ? qsTr("Fetching usage…") : (CodexUsageService.lastError || qsTr("No provider data"))
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.body.small
             wrapMode: Text.Wrap
         }
@@ -119,7 +120,7 @@ Item {
             const v = provider?.maxPercent;
             return typeof v === "number" ? v : 0;
         }
-        readonly property color accent: failed ? Colours.palette.m3outline : section.levelColour(percent)
+        readonly property color accent: failed ? Colours.palette.outline : section.levelColour(percent)
 
         // Antigravity reports a 5-hour and a weekly window per model pool
         // (Gemini, Claude/GPT), plus a duplicate "Current session" of the
@@ -151,7 +152,7 @@ Item {
         }
 
         function levelColour(p: real): color {
-            return p >= 90 ? Colours.palette.m3error : p >= 70 ? Colours.palette.m3tertiary : Colours.palette.m3primary;
+            return p >= 90 ? Colours.palette.error : p >= 70 ? Colours.palette.tertiary : Colours.palette.primary;
         }
 
         // Turns a reset timestamp into "Resets in 51 min". Falls back to the
@@ -184,7 +185,7 @@ Item {
             Layout.bottomMargin: Tokens.spacing.extraSmall
             visible: section.showDivider
             implicitHeight: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
 
         RowLayout {
@@ -250,7 +251,7 @@ Item {
                         const plan = section.provider.plan ? section.provider.plan.charAt(0).toUpperCase() + section.provider.plan.slice(1) : qsTr("Account");
                         return section.provider.stale ? qsTr("%1 · cached").arg(plan) : qsTr("%1 · live").arg(plan);
                     }
-                    color: section.provider?.stale ? Colours.palette.m3tertiary : Colours.palette.m3onSurfaceVariant
+                    color: section.provider?.stale ? Colours.palette.tertiary : Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.small
                     wrapMode: Text.Wrap
                     maximumLineCount: section.failed ? 4 : 1
@@ -311,7 +312,7 @@ Item {
                             return reset ? `${pct} · ${reset}` : pct;
                         }
                         visible: text.length > 0
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.small
                         elide: Text.ElideRight
                     }
@@ -327,7 +328,7 @@ Item {
                 StyledText {
                     visible: !section.compact
                     text: qsTr("%1% Used").arg(Math.round(window.used))
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.label.small
                 }
             }
@@ -338,7 +339,7 @@ Item {
             Layout.topMargin: Tokens.spacing.extraSmall
             visible: text.length > 0
             text: section.provider?.pace ?? ""
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.body.small
             wrapMode: Text.Wrap
             maximumLineCount: 2
@@ -356,7 +357,7 @@ Item {
                     parts.push(qsTr("Reset credits: %1").arg(section.provider.resetCredits));
                 return parts.join(" · ");
             }
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.label.small
             elide: Text.ElideRight
         }
@@ -365,7 +366,7 @@ Item {
             Layout.fillWidth: true
             visible: section.displayWindows(section.provider).length === 0
             text: section.failed ? qsTr("No usage to show") : CodexUsageService.loading ? qsTr("Fetching usage…") : qsTr("No usage windows reported")
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             font: Tokens.font.body.small
             wrapMode: Text.Wrap
         }

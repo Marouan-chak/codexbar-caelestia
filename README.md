@@ -28,7 +28,7 @@ Usage data comes from the [CodexBar](https://github.com/steipete/CodexBar) Linux
 
 You need:
 
-* [Caelestia Shell](https://github.com/caelestia-dots/shell) 2.4.0 or newer
+* [Caelestia Shell](https://github.com/caelestia-dots/shell) 2.7.0 or newer
 * `quickshell` 0.3 or newer
 * The [CodexBar](https://github.com/steipete/CodexBar/releases/latest) Linux CLI (0.60.2 or newer for Antigravity)
 * `jq`
@@ -77,14 +77,14 @@ cd codexbar-caelestia
 Restart Caelestia:
 
 ```bash
-caelestia shell -k
-caelestia shell -d
+caelestia shell stop
+caelestia shell start -d
 ```
 
 You can check the shell logs with:
 
 ```bash
-caelestia shell -l | grep -iE 'error|warn'
+caelestia shell log | grep -iE 'error|warn'
 ```
 
 If everything is working, your enabled CodexBar providers should now appear next to the other Caelestia bar entries.
@@ -391,7 +391,7 @@ again, or disable provider logos in the configuration:
 Check the Caelestia logs:
 
 ```bash
-caelestia shell -l | grep -i codexbar
+caelestia shell log | grep -i codexbar
 ```
 
 An invalid JSON configuration falls back to the defaults.
@@ -422,7 +422,7 @@ Problems with provider usage or the `codexbar` CLI itself should be reported to 
 
 ## Status
 
-Currently tested on Arch Linux with Hyprland and Caelestia Shell 2.4.0.
+Currently tested on Arch Linux with Hyprland and Caelestia Shell 2.7.0.
 
 Reports from other distributions and Caelestia setups are welcome.
 

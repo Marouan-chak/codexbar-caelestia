@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -27,7 +28,7 @@ Item {
 
     // Same thresholds the dashboard card uses, so a provider reads the same
     // whichever surface you look at it on.
-    readonly property color accent: failed ? Colours.palette.m3outline : percent >= 90 ? Colours.palette.m3error : percent >= 70 ? Colours.palette.m3tertiary : Colours.palette.m3primary
+    readonly property color accent: failed ? Colours.palette.outline : percent >= 90 ? Colours.palette.error : percent >= 70 ? Colours.palette.tertiary : Colours.palette.primary
 
     implicitWidth: size
     implicitHeight: ring.implicitHeight + (label.visible ? label.implicitHeight + Tokens.spacing.extraSmall / 2 : 0)
@@ -42,7 +43,7 @@ Item {
         strokeWidth: Math.max(2, Math.round(root.size / 11))
         spacing: Tokens.spacing.extraSmall / 2
         fgColour: root.accent
-        bgColour: Colours.tPalette.m3surfaceContainerHighest
+        bgColour: Colours.tPalette.surfaceContainerHighest
         value: root.failed ? 0 : root.percent / 100
         wavy: root.provider?.stale ?? false
         wavePaused: !CodexUsageService.loading

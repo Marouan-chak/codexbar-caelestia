@@ -19,7 +19,7 @@ Please include:
   ~/.local/share/codexbar-caelestia/codexbar-usage.sh | jq
   ```
 
-- Anything the shell logged: `caelestia shell -l | grep -i codex`. Note that
+- Anything the shell logged: `caelestia shell log | grep -i codex`. Note that
   this log is cumulative, so check timestamps before assuming a line is fresh.
 
 **Redact before pasting.** The backend output contains your plan names and

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Caelestia Shell 2.7.0 or newer is now required.** 2.7.0 moved `Colours` to
+  `Caelestia.Scheme` and dropped the `m3` prefix from its colour names, so the
+  QML no longer loads on older shells. The documented commands use the
+  Caelestia CLI 2.0 syntax (`caelestia shell start -d`, `caelestia shell log`).
+
 ### Fixed
 - **Antigravity shows live usage again instead of only cached data.** The
   script injected `~/.gemini/oauth_creds.json` (the Gemini CLI's login, not
